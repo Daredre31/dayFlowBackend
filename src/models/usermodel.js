@@ -25,11 +25,7 @@ const userSchema =  new mongoose.Schema({
 
     },
 
-    UserId : {
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User",
-        required:true
-    }
+    
 })
 
 const guest = mongoose.model('guest' , userSchema);
