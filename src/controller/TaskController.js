@@ -135,10 +135,43 @@ const deleteTask = async (req, res) => {
   }
 };
 
+const upDateTask = async () => {
+    const {id} = req.params;
+    const userId = req.user.id
+    const update = req.body
 
+    try {
+      const newUpdate = await taskModel.findOneAndUpdate(
+        {
+          _id:id,
+          userId
+        },
+        update ,
+        {new:true}
+      )
+
+      if(!newTask) {
+        return res.status(404).json({
+          success:false ,
+          message:"error while updating task"
+        })
+      }
+
+      res.status(200).json({
+        success:true,
+        message:"task updated successfully"
+      })
+    } catch (error) {
+      res.status(500).json({
+        message:error.message,
+        message2:"server error"
+      })
+    }
+}
 
 module.exports = {
   addTask,
   getAlltaskAPI,
-  deleteTask
+  deleteTask,
+  upDateTask
 };

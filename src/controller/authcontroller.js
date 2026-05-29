@@ -68,7 +68,7 @@ const loginUser = async (req , res) => {
         const finduser =  await bcrypt.compare(password , checkex.password);
 
       if  (!finduser) {
-            return res.status(403).json({
+            return res.status(401).json({
                 message:"forbidden"
             })
         }
